@@ -24,4 +24,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: doubaowork-wasm
-          path: dist/*.zip
+          path: wasm/dist/*.zip
