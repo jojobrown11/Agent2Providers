@@ -1,0 +1,27 @@
+name: build-wasm-doubaowork
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 安装 Rust 与 wasm32 目标
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add wasm32-unknown-unknown
+      - name: 构建豆包插件（未签名本地包）
+        run: node wasm/build.mjs doubaowork
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doubaowork-wasm
+          path: dist/*.zip
